@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,bitilial-scale=1">
+<style>
+body{font-family:-apple-system,system-ui,'Segoe UI'sans-serif;background:#0a0a0a;color:#e5e5e5;margin:0;padding:24px;max-width:480px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px;color:#fff;font-weight:700}
+.sub{font-size:12px;color:#888;margin:0 0 20px}
+label{display:block;margin:14px 0 4px;font-size:12px;color:#aaa;text-transform:uppercase;letter-spacing:.5px}
+input{width:100%;padding:11px 12px;background:#161616;border:1px solid #2a2a2a;color:#fff;border-radius:6px;font-size:15px;box-sizing:border-box;font-variant-numeric:tabular-numerics}
+input:focus{outline:0;border-color:#10b981}
+button{width:100%;padding:13px;background:#10b981;color:#000;border:0;border-radius:6px;font-weight:700;margin-top:18px;cursor:pointer;font-size:15px}
+button:hover{background:#0ea876}
+.result{background:#1111;border:1px solid #10b981;border-radius:8px;padding:18px;margin-top:20px;display:none}
+.result.show{display:block}
+.tag{font-size:11px;color:#10b981;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.big{font-size:42px;font-weight:800;color:#10b981;margin:6px 0;line-height:1;font-variant-numeric:tabular-numerics}
+.unit{font-size:14px;color:#ddd;margin-bottom:8px}
+.small{font-size:12px;color:#999;line-height:1.5;margin-top:8px}
+.note{margin-top:16px;font-size:10px;color:#555;text-align:center;font-letter-spacing:.5px}
+</style>
+</head>
+<body>
+<h1>How Many—Cold Emails = 1 Client?</h1>
+<p class="sub">Solo consultant cold outreach math</p>
+<label>Weekly outreach volume</label>
+<input type="number" id="volume" value="20" min="1">
+<label>Reply rate (%) — typical 1-5</label>
+<input type="number" id="reply" value="2" step="0.1" min="0.1">
+<label>Show-up rate %) — typical 50-70</label>
+<input type="number" id="showup" value="60" min="1">
+<label>Close rate (%) — typical 20-40</label>
+<input type="number" id="close" value="30" min="1">
+<button onclick="calc()">Calculate</button>
+<div class="result" id="result">
+<div class="tag">You need</div>
+<div class="big" id="emails">—</div>
+<div class="unit">cold emails for 1 paying client</div>
+<div class="small" id="time"></div>
+<div class="small" id="bench"></div>
+</div>
+<div class="note">Benchmarks: 2025 B2B cold outreach data — Solo Consultant ICP</div>
+<script>
+function calc(){
+  const v=Math.max(1,+document.getElementById('volume').value);
+  const r=Math.max(0.001,+document.getElementById('reply').value/100);
+  const s=Math.max(0.001,+document.getElementById('showup').value/100);
+  const c=Math.max(0.001,+document.getElementById('close').value/100);
+  const repliesNeeded=1/c;
+  const posReplies=repliesNeeded/s;
+  const emailsNeeded=Math.ceil(posReplies/r);
+  const weeks=Math.ceil(emailsNeeded/v);
+  document.getElementById('emails').textContent=emailsNeeded.toLocaleString();
+  document.getElementById('time').textContent='At '+v+' emails/week ×- '+weeks+' week'+(weeks>1?'s':'')+' to first paying client';
+  document.getElementById('bench').textContent='Replies needed: '+Math.ceil(repliesNeeded)+' — Positive convos: '+Math.ceil(posReplies);
+  document.getElementById('result').classList.add('show');
+}
+ </script>
+</body>
+</html>
